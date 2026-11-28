@@ -102,6 +102,11 @@ words alone. It also counts how many sources have each word (``word_counts``),
 so a lookup of several words matches only sources with enough of its rarer
 ones to rank: the same suggestions, from far fewer sources read.
 
+For :ref:`concordance search <api#concordance>` of part of a word, it indexes
+the sources' trigrams (PostgreSQL's ``pg_trgm`` extension, also trusted and
+installed in ``public`` if the user may): about twice the size of the sources'
+text. Without it, such a search reads every source, which is slower.
+
 .. _managing#dropdb:
 
 dropdb
